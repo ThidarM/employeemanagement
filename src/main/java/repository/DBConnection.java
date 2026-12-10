@@ -11,7 +11,7 @@ public class DBConnection {
 //		System.out.println("Connection Successful");
 //	}
 	
-	public static Connection myConnection() throws ClassNotFoundException{
+	public static Connection myConnection() throws ClassNotFoundException, SQLException{
 		Connection con=null;
 		try {
 		Class.forName("com.mysql.cj.jdbc.Driver");
@@ -23,6 +23,7 @@ public class DBConnection {
 		}
 		catch(SQLException e) {
 			e.printStackTrace();
+			throw e;
 		}
 		return con;
 	}

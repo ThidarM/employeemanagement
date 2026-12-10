@@ -11,7 +11,7 @@ import model.Department;
 
 public class departmentDAO {
 	
-	public static List<Department> getAllDepartments() throws ClassNotFoundException{
+	public static List<Department> getAllDepartments() throws ClassNotFoundException, SQLException{
 		List<Department> departments=new ArrayList<Department>();
 		String sql="select * from department";
 		
@@ -30,6 +30,7 @@ public class departmentDAO {
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			throw e;
 		}
 		 return departments;	
 	}

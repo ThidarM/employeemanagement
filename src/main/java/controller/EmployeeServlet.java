@@ -1,6 +1,8 @@
 package controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.servlet.ServletException;
@@ -45,14 +47,14 @@ public class EmployeeServlet extends HttpServlet {
 		} catch (ClassNotFoundException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			request.setAttribute("departments", new ArrayList<Department>());
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			request.setAttribute("departments", new ArrayList<Department>());
 		}
 
-//		try {
-//			request.setAttribute("departments", departmentDAO.getAllDepartments());
-//			request.getRequestDispatcher("/add.jsp").forward(request, response);
-//		}catch(Exception e) {
-//			e.printStackTrace();
-//		}
+		request.getRequestDispatcher("/add.jsp").forward(request, response);
 	}
 
 	/**
@@ -66,28 +68,58 @@ public class EmployeeServlet extends HttpServlet {
 		String position = request.getParameter("position");
 		String departmentIdValue = request.getParameter("departmentId");
 
-		int departmentId = Integer.parseInt(departmentIdValue);
-		Employee emp = new Employee();
-
-		emp.setName(name);
-		emp.setDob(dob);
-		emp.setPosition(position);
-		emp.setDepartmentId(departmentId);
-
-		EmployeeDAO repo = new EmployeeDAO();
-
 		try {
-			repo.addEmployee(emp);
+			int departmentId = Integer.parseInt(departmentIdValue);
+
+			List<Department> departments = departmentDAO.getAllDepartments();
+			String departmentName = null;
+			for (Department dept : departments) {
+				if (dept.getId() == departmentId) {
+					departmentName = dept.getName();
+					break;
+				}
+			}
+
+			if (departmentName == null) {
+				request.setAttribute("error", "Please select a valid department.");
+				request.setAttribute("departments", departments);
+				request.getRequestDispatcher("/add.jsp").forward(request, response);
+				return;
+			}
+
+			Employee emp = new Employee();
+
+			emp.setName(name);
+			emp.setDob(dob);
+			emp.setPosition(position);
+			emp.setDepartmentId(departmentId);
+			emp.setDepartment(departmentName);
+
+			EmployeeDAO.addEmployee(emp);
 			response.sendRedirect(request.getContextPath() + "/listEmployee");
 			return;
 
+		} catch (NumberFormatException e) {
+			request.setAttribute("error", "Please select a department.");
 		} catch (ClassNotFoundException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-			request.getRequestDispatcher("/add.jsp").forward(request, response);
-			return;
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
 
+		try {
+			request.setAttribute("departments", departmentDAO.getAllDepartments());
+		} catch (ClassNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+		request.getRequestDispatcher("/add.jsp").forward(request, response);
 	}
 
 }

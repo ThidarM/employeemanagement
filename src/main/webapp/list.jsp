@@ -14,6 +14,12 @@
 
 <h2>Employee Management System</h2>
 
+<a href="${pageContext.request.contextPath}/EmployeeServlet">Add Employee</a>
+
+<c:if test="${not empty error}">
+    <p style="color: red;">${error}</p>
+</c:if>
+
 <table>
     <tr>
         <th>ID</th>

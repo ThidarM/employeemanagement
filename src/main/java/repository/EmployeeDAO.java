@@ -11,7 +11,7 @@ import model.Employee;
 
 public class EmployeeDAO {
 
-	public static void addEmployee(Employee employee) throws ClassNotFoundException {
+	public static void addEmployee(Employee employee) throws ClassNotFoundException, SQLException {
 		String sql = "insert into employee(name,dob,position,department)\r\n" + "values(?,?,?,?)";
 
 		Connection con;
@@ -31,6 +31,7 @@ public class EmployeeDAO {
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			throw e;
 		}
 	}
 

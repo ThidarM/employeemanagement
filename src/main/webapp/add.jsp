@@ -3,6 +3,10 @@
 
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 
+<c:if test="${departments == null}">
+	<jsp:forward page="/EmployeeServlet" />
+</c:if>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -10,6 +14,10 @@
 <title>Add Employee</title>
 </head>
 <body>
+
+	<c:if test="${not empty error}">
+		<p style="color: red;">${error}</p>
+	</c:if>
 
 	<form action="${pageContext.request.contextPath}/EmployeeServlet"
 		method="post">

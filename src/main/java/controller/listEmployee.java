@@ -39,7 +39,6 @@ public class listEmployee extends HttpServlet {
 		try {
 			employees=repo.getEmployee();
 			request.setAttribute("employees", employees);
-			request.getRequestDispatcher("/list.jsp").forward(request, response);
 			
 //			if(employees!=null) {
 //				response.sendRedirect(request.getContextPath()+"/listEmployee");
@@ -49,10 +48,14 @@ public class listEmployee extends HttpServlet {
 		} catch (ClassNotFoundException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			request.setAttribute("error", "Unable to load employees!");
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			request.setAttribute("error", "Unable to load employees!");
 		}
+
+		request.getRequestDispatcher("/list.jsp").forward(request, response);
 	}
 
 	/**
