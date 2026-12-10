@@ -1,6 +1,7 @@
 package controller;
 
 import java.io.IOException;
+import java.util.List;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -8,8 +9,10 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import model.Department;
 import model.Employee;
 import repository.EmployeeDAO;
+import repository.departmentDAO;
 
 /**
  * Servlet implementation class EmployeeServlet
@@ -31,8 +34,25 @@ public class EmployeeServlet extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
+		List<Department> departments;
+		try {
+			departments = departmentDAO.getAllDepartments();
+			System.out.println("Department count: " + departments.size());
+			for (Department dept : departments) {
+				System.out.println(dept.getId() + " - " + dept.getName());
+			}
+			request.setAttribute("departments", departments);
+		} catch (ClassNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+//		try {
+//			request.setAttribute("departments", departmentDAO.getAllDepartments());
+//			request.getRequestDispatcher("/add.jsp").forward(request, response);
+//		}catch(Exception e) {
+//			e.printStackTrace();
+//		}
 	}
 
 	/**
@@ -44,14 +64,15 @@ public class EmployeeServlet extends HttpServlet {
 		String name = request.getParameter("name");
 		String dob = request.getParameter("dob");
 		String position = request.getParameter("position");
-		String department = request.getParameter("department");
+		String departmentIdValue = request.getParameter("departmentId");
 
+		int departmentId = Integer.parseInt(departmentIdValue);
 		Employee emp = new Employee();
 
 		emp.setName(name);
 		emp.setDob(dob);
 		emp.setPosition(position);
-		emp.setDepartment(department);
+		emp.setDepartmentId(departmentId);
 
 		EmployeeDAO repo = new EmployeeDAO();
 
