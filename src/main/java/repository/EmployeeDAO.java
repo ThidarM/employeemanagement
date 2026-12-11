@@ -12,16 +12,20 @@ import model.Employee;
 public class EmployeeDAO {
 
 	public static void addEmployee(Employee employee) throws ClassNotFoundException, SQLException {
-		String sql = "insert into employee(name,dob,position,department)\r\n" + "values(?,?,?,?)";
+		String sql = "insert into employee(name,dob,position,department_id)\r\n" + "values(?,?,?,?)";
 
 		Connection con;
 		try {
 			con = DBConnection.myConnection();
 			PreparedStatement ps = con.prepareStatement(sql);
 			ps.setString(1, employee.getName());
-			ps.setString(2, employee.getDob());
+			if (employee.getDob() == null || employee.getDob().isEmpty()) {
+				ps.setNull(2, java.sql.Types.DATE);
+			} else {
+				ps.setString(2, employee.getDob());
+			}
 			ps.setString(3, employee.getPosition());
-			ps.setString(4, employee.getDepartment());
+			ps.setInt(4, employee.getDepartmentId());
 
 			int row = ps.executeUpdate();
 			System.out.println("Data add successful!");
@@ -37,7 +41,8 @@ public class EmployeeDAO {
 
 	public List<Employee> getEmployee() throws SQLException, ClassNotFoundException {
 		List<Employee> employees = new ArrayList<Employee>();
-		String sql = "select * from employee";
+		String sql = "select e.id, e.name, e.dob, e.position, e.department_id, d.name as department "
+				+ "from employee e left join department d on e.department_id = d.id";
 
 		Connection con = DBConnection.myConnection();
 		PreparedStatement ps = con.prepareStatement(sql);
@@ -48,6 +53,7 @@ public class EmployeeDAO {
 			emp.setName(rs.getString("name"));
 			emp.setDob(rs.getString("dob"));
 			emp.setPosition(rs.getString("position"));
+			emp.setDepartmentId(rs.getInt("department_id"));
 			emp.setDepartment(rs.getString("department"));
 			employees.add(emp);
 		}
@@ -57,7 +63,8 @@ public class EmployeeDAO {
 	public static Employee getByEmployeeId(int id) throws ClassNotFoundException, SQLException {
 		Employee emp = null;
 
-		String sql = "select * from employee where id=?";
+		String sql = "select e.id, e.name, e.dob, e.position, e.department_id, d.name as department "
+				+ "from employee e left join department d on e.department_id = d.id where e.id=?";
 
 		Connection con = DBConnection.myConnection();
 		PreparedStatement ps = con.prepareStatement(sql);
@@ -72,6 +79,7 @@ public class EmployeeDAO {
 			emp.setName(rs.getString("name"));
 			emp.setDob(rs.getString("dob"));
 			emp.setPosition(rs.getString("position"));
+			emp.setDepartmentId(rs.getInt("department_id"));
 			emp.setDepartment(rs.getString("department"));
 		}
 
@@ -80,15 +88,19 @@ public class EmployeeDAO {
 	}
 
 	public static boolean updateEmployee(Employee emp) throws ClassNotFoundException, SQLException {
-		String sql = "update employee set name=?,dob=?,position=?,department=? " + "where id=?";
+		String sql = "update employee set name=?,dob=?,position=?,department_id=? " + "where id=?";
 		int row = 0;
 		Connection con = DBConnection.myConnection();
 		PreparedStatement ps = con.prepareStatement(sql);
 
 		ps.setString(1, emp.getName());
-		ps.setString(2, emp.getDob());
+		if (emp.getDob() == null || emp.getDob().isEmpty()) {
+			ps.setNull(2, java.sql.Types.DATE);
+		} else {
+			ps.setString(2, emp.getDob());
+		}
 		ps.setString(3, emp.getPosition());
-		ps.setString(4, emp.getDepartment());
+		ps.setInt(4, emp.getDepartmentId());
 		ps.setInt(5, emp.getId());
 		row = ps.executeUpdate();
 		if (row > 0) {

@@ -13,7 +13,12 @@
 		Name : <input type="text" name="name" value='<c:out value="${emp.name}"></c:out>' required="required"><br>
 		Date of Birth : <input type="date" name="dob" value='<c:out value="${emp.dob}"></c:out>'><br>
 		Position : <input type="text" name="position" value='<c:out value="${emp.position}"></c:out>' required="required"><br>
-		Department : <input type="text" name="department" value='<c:out value="${emp.department}"></c:out>'><br>
+		Department : <select name="departmentId" required="required">
+			<option value="">-- Select Department --</option>
+			<c:forEach var="dept" items="${departments}">
+				<option value="${dept.id}" ${dept.id == emp.departmentId ? 'selected' : ''}>${dept.name}</option>
+			</c:forEach>
+		</select><br>
 		<input type="submit" value="Update">
 	</form>
 </body>

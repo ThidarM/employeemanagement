@@ -11,6 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import model.Employee;
 import repository.EmployeeDAO;
+import repository.departmentDAO;
 
 /**
  * Servlet implementation class EditServlet
@@ -43,6 +44,7 @@ public class EditServlet extends HttpServlet {
 			if(emp != null) {
 
 			    request.setAttribute("emp", emp);
+			    request.setAttribute("departments", departmentDAO.getAllDepartments());
 
 			    request.getRequestDispatcher("/edit.jsp")
 			           .forward(request, response);
@@ -75,7 +77,7 @@ public class EditServlet extends HttpServlet {
 		String name = request.getParameter("name");
 		String dob = request.getParameter("dob");
 		String position = request.getParameter("position");
-		String department = request.getParameter("department");
+		int departmentId = Integer.parseInt(request.getParameter("departmentId"));
 
 		Employee emp = new Employee();
 
@@ -83,7 +85,7 @@ public class EditServlet extends HttpServlet {
 		emp.setName(name);
 		emp.setDob(dob);
 		emp.setPosition(position);
-		emp.setDepartment(department);
+		emp.setDepartmentId(departmentId);
 
 		EmployeeDAO repo = new EmployeeDAO();
 

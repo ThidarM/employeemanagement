@@ -35,7 +35,8 @@
 				<option value="${dept.id}">${dept.name}</option>
 			</c:forEach>
 
-		</select> <br> <input type="submit" value="Add">
+		</select> <br>
+		 <input type="submit" value="Add">
 
 	</form>
 
